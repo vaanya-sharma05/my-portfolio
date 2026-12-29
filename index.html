@@ -2310,6 +2310,26 @@
 </style>
 <style>a:focus-visible,button:focus-visible{outline:2px solid #8b5cf6;outline-offset:3px}</style>
 <style>@media(max-width:1199px){.wide-only{display:none!important}}@media(min-width:768px) and (max-width:1023px){#open-cmd,#ist-clock,#ist-clock~span{display:none!important}header nav{gap:14px}}</style>
+<style>
+:root{color-scheme:light}
+html,body,footer#contact,.bg-pitch,.bg-black{background-color:#f6f4ff!important}
+body,.text-white,#msg-form input,#msg-form textarea,#cmd-input,#chat-input{color:#1c1633!important}
+.text-silver,#msg-form label,#coder-wrap figcaption{color:#55536b!important}
+.text-white\/40{color:#77758c!important}
+header.bg-black\/85{background-color:#f6f4ffee!important}
+.bg-surface,.eco-card,#chat-drawer,#toast,#cmd-backdrop>div,#msg-form input,#msg-form textarea,.mode-engineer-text,details.bg-black,.skill-chip,kbd{background-color:#fff!important}
+.hairline,.border-white\/15,.border-white\/10,#msg-form input,#msg-form textarea{border-color:#1c163326!important}
+.bg-grid{background-image:linear-gradient(to right,#1c16330d 1px,transparent 1px),linear-gradient(to bottom,#1c16330d 1px,transparent 1px)!important}
+.text-cobalt,.text-indigo-300,.text-indigo-200\/90,#msg-form .note,.marquee i{color:#6d28d9!important}
+#face .eye{background:#1c1633}#face b{background:#fff}#face .mouth{border-color:#1c1633}#face .eye.wink{background:none;border-color:#1c1633}
+.ring-black{--tw-ring-color:#f6f4ff!important}
+h1:hover,h2:hover,h2:hover span,h1:hover span,h3:hover,h4:hover,p:hover,p:hover span,a:hover,.skill-chip:hover,.hover-cobalt:hover,#coder-wrap:hover figcaption,button:not(#chat-close):hover,.btn-calm:hover,nav a:hover{color:#4c1d95!important;text-shadow:none!important}
+.bg-cobalt,.bg-cobalt *,.filter-pill.active,#msg-form button{color:#fff!important}
+.portrait-wrap,.portrait-wrap .bg-black,.portrait-wrap .bg-black\/75{background-color:#000!important}
+.portrait-wrap .text-white{color:#fff!important}.portrait-wrap .text-silver{color:#a1a1aa!important}
+::-webkit-scrollbar-track{background:#f6f4ff}
+#journey span.rounded-full.w-3{background-color:#6d28d9!important}
+</style>
 </head>
 
 <body class="bg-pitch text-white selection:bg-cobalt selection:text-white">
@@ -3373,7 +3393,7 @@ const box=(c,x,y,w,h,r=6)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g
 function draw(){
   g.clearRect(0,0,520,480);
   // chair
-  box('#d4d4d8',82,215,22,190,11); box('#d4d4d8',88,400,190,14); box('#a1a1aa',165,414,14,52); box('#a1a1aa',120,462,110,10);
+  box('#8b8b98',82,215,22,190,11); box('#8b8b98',88,400,190,14); box('#a1a1aa',165,414,14,52); box('#a1a1aa',120,462,110,10);
   g.font='600 10px monospace'; g.textAlign='center';
   let moving=false;
   for(const d of dots){
@@ -3384,9 +3404,9 @@ function draw(){
     g.fillStyle=r<60?'#67e8f9':d.c; g.fillText(d.t,d.x+d.dx,d.y+d.dy);
   }
   // desk and laptop
-  box('#f4f4f5',285,330,230,12); box('#a1a1aa',480,342,10,130,2);
-  box('#e4e4e7',350,319,100,11,4);
-  g.save();g.translate(440,322);g.rotate(.22);box('#e4e4e7',-6,-108,12,110,4);
+  box('#52525b',285,330,230,12); box('#a1a1aa',480,342,10,130,2);
+  box('#3f3f46',350,319,100,11,4);
+  g.save();g.translate(440,322);g.rotate(.22);box('#3f3f46',-6,-108,12,110,4);
   g.shadowColor='#8b5cf6';g.shadowBlur=18;box('#c4b5fd',-9,-104,4,98,2);g.restore();
   return moving;
 }
