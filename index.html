@@ -6,6 +6,52 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="#060608" name="theme-color"/>
 <style id="critical-dark-start">html,body{background:#060608!important;color:#f5f5f5}html{color-scheme:dark}body{margin:0}</style>
+<style>
+.bi{display:inline-block;width:1.15em;height:1.15em;fill:currentColor;margin-right:.45em;vertical-align:-.2em;flex:none}
+#loader{position:fixed;inset:0;z-index:2000;background:#060608;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:lout .6s 3.2s forwards;cursor:pointer}
+#loader.done{display:none}
+#loader .mono{font:400 84px/1 "Instrument Serif",serif;color:#f5f5f5}
+#loader .mono b,#loader .mono i{display:inline-block;font-weight:400;opacity:0;animation:lin .8s .2s forwards}
+#loader .mono i{color:#8b5cf6;margin-left:-.06em;animation-delay:.6s}
+#loader hr{width:96px;border:0;height:1px;background:#8b5cf655;margin:20px 0;transform:scaleX(0);animation:lline .6s 1s forwards}
+#loader .nm,#loader .tg{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.35em;text-transform:uppercase;color:#f5f5f5;margin:0}
+#loader .nm{opacity:0;animation:lin .5s 1.2s forwards}
+#loader .tg{color:#a1a1aa;letter-spacing:.18em;margin-top:12px;white-space:nowrap;overflow:hidden;width:0;font-size:min(11px,2.5vw);animation:ltype 1.2s 1.5s steps(36) forwards}
+@keyframes lin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes lline{to{transform:scaleX(1)}}
+@keyframes ltype{to{width:calc(36ch + 36 * .18em)}}
+@keyframes lout{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#loader{display:none}}
+#orbit{border:1px solid #7dd3fc2e;border-radius:10px;overflow:hidden;background:#03060c}
+#orbit svg{width:100%;height:auto}
+@media(min-width:1024px){.lg\:col-span-6{grid-column:span 6/span 6}}
+#orbit .n{cursor:pointer;outline:none;transition:opacity .3s}
+#orbit text{font:600 14px "Chakra Petch",sans-serif;letter-spacing:.07em;text-transform:uppercase;fill:#dbeafe;text-anchor:middle;paint-order:stroke;stroke:#03060c;stroke-width:4px;pointer-events:none}
+#orbit .hud{font-size:11px;fill:#7dd3fc;letter-spacing:.14em}
+#orbit .ret{opacity:0;fill:none;stroke:#7dd3fc;stroke-width:1.5}
+#orbit .n.on .ret{opacity:1}
+#orbit .sweep{animation:spin 9s linear infinite;transform-origin:300px 300px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#orbit .body{transition:transform .25s;transform-box:fill-box;transform-origin:center}
+#orbit .n.on .body{transform:scale(1.2)}
+#orbit .n:focus-visible .hit{stroke:#fff;stroke-width:2}
+#orbit line{stroke:#7dd3fc;stroke-width:1.2;stroke-dasharray:5 6;opacity:0;animation:flow 1s linear infinite}
+#orbit line.on{opacity:.9}
+#orbit svg.f .n:not(.on){opacity:.25}
+#orbit .tw{animation:tw 3s ease-in-out infinite}
+#orbit .sun{animation:sun 4s ease-in-out infinite;transform-origin:300px 300px}
+#orbit .shoot{animation:shoot 7s ease-in infinite;opacity:0}
+@keyframes flow{to{stroke-dashoffset:-11}}
+@keyframes tw{50%{opacity:.1}}
+@keyframes sun{50%{transform:scale(1.18);opacity:.6}}
+@keyframes shoot{0%,80%{opacity:0;transform:translate(0,0)}84%{opacity:1}100%{opacity:0;transform:translate(260px,150px)}}
+@media(prefers-reduced-motion:reduce){#orbit *{animation:none!important}}
+#sd{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);z-index:70;background:#0b0b0f;color:#d4d4d8;border-left:1px solid #ffffff22;padding:28px;overflow:auto;transform:translateX(105%);visibility:hidden;transition:transform .3s,visibility .3s}
+#sd.open{transform:none;visibility:visible}
+#sd h4{font:400 34px "Instrument Serif",serif;color:#fff;margin:20px 0 8px}
+#sd div div{border-top:1px solid #ffffff1a;padding:14px 0}
+#sd a{color:#E8DEC8;display:inline-flex;align-items:center;margin:8px 16px 0 0;text-decoration:underline}
+</style>
 <title>Vaanya Sharma — Engineer, Designer &amp; Builder</title>
 <script>var deskC=["#d4d4d8","#f4f4f5","#e4e4e7"];</script>
 <meta content="Vaanya Sharma, Computer Engineering student at TIET Patiala. Web projects, design work and leadership." name="description"/>
@@ -3278,52 +3324,6 @@ document.getElementById('msg-form').addEventListener('submit', async e => {
   else init();
 })();
 </script>
-<style>
-.bi{display:inline-block;width:1.15em;height:1.15em;fill:currentColor;margin-right:.45em;vertical-align:-.2em;flex:none}
-#loader{position:fixed;inset:0;z-index:2000;background:#060608;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:lout .6s 3.2s forwards;cursor:pointer}
-#loader.done{display:none}
-#loader .mono{font:400 84px/1 "Instrument Serif",serif;color:#f5f5f5}
-#loader .mono b,#loader .mono i{display:inline-block;font-weight:400;opacity:0;animation:lin .8s .2s forwards}
-#loader .mono i{color:#8b5cf6;margin-left:-.06em;animation-delay:.6s}
-#loader hr{width:96px;border:0;height:1px;background:#8b5cf655;margin:20px 0;transform:scaleX(0);animation:lline .6s 1s forwards}
-#loader .nm,#loader .tg{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.35em;text-transform:uppercase;color:#f5f5f5;margin:0}
-#loader .nm{opacity:0;animation:lin .5s 1.2s forwards}
-#loader .tg{color:#a1a1aa;letter-spacing:.18em;margin-top:12px;white-space:nowrap;overflow:hidden;width:0;font-size:min(11px,2.5vw);animation:ltype 1.2s 1.5s steps(36) forwards}
-@keyframes lin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes lline{to{transform:scaleX(1)}}
-@keyframes ltype{to{width:calc(36ch + 36 * .18em)}}
-@keyframes lout{to{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){#loader{display:none}}
-#orbit{border:1px solid #7dd3fc2e;border-radius:10px;overflow:hidden;background:#03060c}
-#orbit svg{width:100%;height:auto}
-@media(min-width:1024px){.lg\:col-span-6{grid-column:span 6/span 6}}
-#orbit .n{cursor:pointer;outline:none;transition:opacity .3s}
-#orbit text{font:600 14px "Chakra Petch",sans-serif;letter-spacing:.07em;text-transform:uppercase;fill:#dbeafe;text-anchor:middle;paint-order:stroke;stroke:#03060c;stroke-width:4px;pointer-events:none}
-#orbit .hud{font-size:11px;fill:#7dd3fc;letter-spacing:.14em}
-#orbit .ret{opacity:0;fill:none;stroke:#7dd3fc;stroke-width:1.5}
-#orbit .n.on .ret{opacity:1}
-#orbit .sweep{animation:spin 9s linear infinite;transform-origin:300px 300px}
-@keyframes spin{to{transform:rotate(360deg)}}
-#orbit .body{transition:transform .25s;transform-box:fill-box;transform-origin:center}
-#orbit .n.on .body{transform:scale(1.2)}
-#orbit .n:focus-visible .hit{stroke:#fff;stroke-width:2}
-#orbit line{stroke:#7dd3fc;stroke-width:1.2;stroke-dasharray:5 6;opacity:0;animation:flow 1s linear infinite}
-#orbit line.on{opacity:.9}
-#orbit svg.f .n:not(.on){opacity:.25}
-#orbit .tw{animation:tw 3s ease-in-out infinite}
-#orbit .sun{animation:sun 4s ease-in-out infinite;transform-origin:300px 300px}
-#orbit .shoot{animation:shoot 7s ease-in infinite;opacity:0}
-@keyframes flow{to{stroke-dashoffset:-11}}
-@keyframes tw{50%{opacity:.1}}
-@keyframes sun{50%{transform:scale(1.18);opacity:.6}}
-@keyframes shoot{0%,80%{opacity:0;transform:translate(0,0)}84%{opacity:1}100%{opacity:0;transform:translate(260px,150px)}}
-@media(prefers-reduced-motion:reduce){#orbit *{animation:none!important}}
-#sd{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);z-index:70;background:#0b0b0f;color:#d4d4d8;border-left:1px solid #ffffff22;padding:28px;overflow:auto;transform:translateX(105%);visibility:hidden;transition:transform .3s,visibility .3s}
-#sd.open{transform:none;visibility:visible}
-#sd h4{font:400 34px "Instrument Serif",serif;color:#fff;margin:20px 0 8px}
-#sd div div{border-top:1px solid #ffffff1a;padding:14px 0}
-#sd a{color:#E8DEC8;display:inline-flex;align-items:center;margin:8px 16px 0 0;text-decoration:underline}
-</style>
 <style>
 
 /* Timeline + interactive desk — integrated with the portfolio's dark grid and violet accents */
