@@ -3187,12 +3187,89 @@ p:hover,p:hover span,a:hover,.skill-chip:hover,.hover-cobalt:hover,#coder-wrap:h
         ? 'ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-cobalt px-3.5 py-2.5 text-white leading-relaxed'
         : 'max-w-[90%] rounded-2xl rounded-tl-sm border hairline bg-surface p-3.5 text-silver leading-relaxed';
       div.textContent = text;
-      if (!isUser && text === SORRY) {
-        const m = document.createElement('a'); m.href = 'mailto:vaanya.satyam@gmail.com?subject=Question%20from%20your%20portfolio';
-        m.textContent = 'Mail Vaanya'; m.className = 'block mt-2 underline text-white'; div.appendChild(m);
-      }
       chatMessages.appendChild(div);
       chatMessages.scrollTop = chatMessages.scrollHeight;
+      return div;
+    };
+
+    const googleSearchUrl = (q) => `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+
+    const appendGoogleLinks = (container, question, includeMail = false, sources = []) => {
+      if (Array.isArray(sources) && sources.length) {
+        const srcWrap = document.createElement('div');
+        srcWrap.className = 'mt-2.5 pt-2 border-t hairline flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-mono';
+        sources.forEach((src) => {
+          if (!src || typeof src.url !== 'string' || !/^https?:\/\//i.test(src.url)) return;
+          const a = document.createElement('a');
+          a.href = src.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = `${src.title || 'Source'} ↗`;
+          a.className = 'underline text-white/90 hover:text-white';
+          srcWrap.appendChild(a);
+        });
+        if (srcWrap.childNodes.length) container.appendChild(srcWrap);
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'mt-2.5 flex flex-wrap items-center gap-3 text-xs';
+
+      const g = document.createElement('a');
+      g.href = googleSearchUrl(question);
+      g.target = '_blank';
+      g.rel = 'noopener noreferrer';
+      g.textContent = 'Search on Google ↗';
+      g.className = 'underline text-white';
+      actions.appendChild(g);
+
+      if (includeMail) {
+        const m = document.createElement('a');
+        m.href = 'mailto:vaanya.satyam@gmail.com?subject=Question%20from%20your%20portfolio';
+        m.textContent = 'Mail Vaanya';
+        m.className = 'underline text-silver hover:text-white';
+        actions.appendChild(m);
+      }
+
+      container.appendChild(actions);
+    };
+
+    const askGoogle = async (question) => {
+      const bubble = appendMsg('Checking Google for you...', false);
+      try {
+        const res = await fetch('/api/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question }),
+        });
+        if (!res.ok) throw new Error('fallback');
+        const data = await res.json();
+        if (!data || typeof data.answer !== 'string' || !data.answer.trim()) throw new Error('empty');
+
+        bubble.textContent = '';
+        const tag = document.createElement('p');
+        tag.className = 'font-mono text-[10px] uppercase tracking-[0.16em] text-cobalt mb-1.5';
+        tag.textContent = 'Answered via Google';
+        bubble.appendChild(tag);
+
+        const body = document.createElement('p');
+        body.textContent = data.answer.trim();
+        bubble.appendChild(body);
+
+        appendGoogleLinks(bubble, question, false, data.sources);
+      } catch {
+        bubble.textContent = 'This detail isn’t on the portfolio site yet. You can check Google below or mail Vaanya directly.';
+        appendGoogleLinks(bubble, question, true, []);
+      }
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    };
+
+    const handleChatQuestion = (text) => {
+      const reply = getReply(text);
+      if (reply === SORRY) {
+        askGoogle(text);
+      } else {
+        setTimeout(() => appendMsg(reply, false), 260);
+      }
     };
 
     document.getElementById('chat-form').addEventListener('submit', (e) => {
@@ -3201,14 +3278,14 @@ p:hover,p:hover span,a:hover,.skill-chip:hover,.hover-cobalt:hover,#coder-wrap:h
       if (!val) return;
       chatInput.value = '';
       appendMsg(val, true);
-      setTimeout(() => appendMsg(getReply(val), false), 260);
+      handleChatQuestion(val);
     });
 
     document.querySelectorAll('[data-prompt]').forEach((pill) => {
       pill.addEventListener('click', () => {
         const text = pill.dataset.prompt;
         appendMsg(text, true);
-        setTimeout(() => appendMsg(getReply(text), false), 260);
+        handleChatQuestion(text);
       });
     });
   </script>
